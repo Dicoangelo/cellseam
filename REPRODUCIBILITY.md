@@ -90,7 +90,7 @@ All 8 receipts share public key `56ecb73cf39be52978228d7ef4182d20758934c069dc97b
 
 | Sealed File | Artifact Type | Leaves | Payload SHA-256 (prefix) | RFC 6962 Merkle Root (prefix) | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `results/formal_verification_sealed.json` | `cellseam_formal_verification` | 6 | `e359ee1496a7c922` | `b8acb9c2541863eb` | `VALID` |
+| `results/formal_verification_sealed.json` | `cellseam_formal_verification` | 6 | `9828279ebc4d0f07` | `e08121af09f244b4` | `VALID` |
 | `results/stack_code_audit_sealed.json` | `cellseam_stack_code_audit` | 4 | `5e53b19b699b146f` | `6d46311828f6e5c3` | `VALID` |
 | `results/palla_audit_sealed.json` | `cellseam_palla_audit` | 6 | `0d56000d487ed423` | `3be766cd97ba3e4e` | `VALID` |
 | `results/singlecell_benchmark_sealed.json` | `cellseam_singlecell_benchmark` | 3 | `fd09ad7bdb60dce4` | `74b140a1173807c3` | `VALID` |
@@ -98,6 +98,8 @@ All 8 receipts share public key `56ecb73cf39be52978228d7ef4182d20758934c069dc97b
 | `results/perturbseq_4celllines_tabicl_sealed.json` | `cellseam_perturbseq_benchmark` | 12 | `75a6967ee27a247d` | `2459ec9ada5cdc09` | `VALID` |
 | `results/simplex_benchmark_sealed.json` | `cellseam_simplex_benchmark` | 8 | `3e0e6628f0b21bbc` | `8a636afa9d5c9cc7` | `VALID` |
 | `results/stack_large_gpu_sealed.json` | `cellseam_stack_large_gpu_benchmark` | 7 | `fef9f884adb12824` | `b2c8adf98f49ee1e` | `VALID` |
+| `results/v2_breakthroughs_sealed.json` | `cellseam_v2_breakthroughs_benchmark` | 5 | `5d6036570c4bbb29` | `81f16ff20e98495a` | `VALID` |
+| `results/v2_dual_pathway_gpu_sealed.json` | `cellseam_v2_dual_pathway_gpu_benchmark` | 6 | `fe35c96b893f6fd6` | `d587936bb1832afd` | `VALID` |
 
 *Receipt Scope Note:* Each receipt proves tamper-evident byte commitment to the exact logged payload (`proves_byte_commitment_only: true`). Zero test leakage is enforced by code inspection and automated adversarial tests rather than by signature alone.
 

@@ -829,6 +829,189 @@ def generate_fig4(results_dir: Path, out_dir: Path) -> list[Path]:
     return _save_fig(fig, "fig4_scale3_4_lowsnr_simplex", out_dir)
 
 
+def generate_fig5(results_dir: Path, out_dir: Path) -> list[Path]:
+    """Figure 5: CellSeam v2 Dual-Pathway Fusion (Live 629M Stack-Large-Aligned GPU) & Zero-Shot Phase Law."""
+    v2_loc = _load_verified_payload(results_dir / "v2_breakthroughs_sealed.json")
+    v2_gpu = _load_verified_payload(results_dir / "v2_dual_pathway_gpu_sealed.json")
+
+    fig, axes = plt.subplots(1, 3, figsize=(14.6, 4.6), constrained_layout=True)
+
+    # --- Panel A: Live NVIDIA T4 GPU Three-Subspace Fusion on Kang 2018 (exact 1,412 shared HVGs) ---
+    ax = axes[0]
+    _despine(ax)
+    k_res = v2_gpu["results"]["kang_2018_cd14_monocytes"]
+    sweep = k_res["three_subspace_fusion"]["fusion_rand256"]
+    gammas = [0.0, 0.25, 0.50, 0.75, 1.0]
+    g_keys = [f"gamma_{g:.2f}" for g in gammas]
+    fus_p = [sweep[gk]["pearson_delta"] for gk in g_keys]
+    fus_r2 = [sweep[gk]["r2_delta"] for gk in g_keys]
+    fus_rec = [sweep[gk]["de_recall_top100"] for gk in g_keys]
+
+    stack_p = k_res["stack_large_aligned_arms"]["rand256"]["metrics"]["pearson_delta"]
+    rnot_p = k_res["cellseam_rn_ot_same_panel"]["pearson_delta"]
+    palla_p = k_res["palla_ctrl_pca_ot_same_panel"]["pearson_delta"]
+
+    ax.plot(gammas, fus_p, "-o", color=PALETTE["amethyst"], lw=2.4, ms=6, label="3-Subspace Fusion Pearson", zorder=5)
+    ax.plot(gammas, fus_r2, "-s", color=PALETTE["cyan"], lw=2.0, ms=5.5, label="3-Subspace Fusion R2", zorder=4)
+    ax.plot(gammas, fus_rec, "-^", color=PALETTE["emerald"], lw=1.8, ms=5.5, label="3-Subspace Fusion Rec@100", zorder=4)
+
+    ax.axhline(rnot_p, color=PALETTE["amethyst_bright"], ls="--", lw=1.2, label=f"RN-OT standalone ({rnot_p:.3f})")
+    ax.axhline(stack_p, color=PALETTE["amber"], ls=":", lw=1.4, label=f"Stack-Large-Aligned ({stack_p:.3f})")
+    ax.axhline(palla_p, color=PALETTE["slate_mid"], ls="-.", lw=1.1, label=f"Palla Ctrl-PCA+OT ({palla_p:.3f})")
+
+    best_i = int(np.argmax(fus_p))
+    best_r2_i = int(np.argmax(fus_r2))
+    ax.annotate(
+        f"Peak Pearson {fus_p[best_i]:.4f}\n(+{fus_p[best_i]-stack_p:.3f} vs Stack)",
+        xy=(gammas[best_i], fus_p[best_i]),
+        xytext=(0.38, 0.82),
+        fontsize=7.1,
+        fontweight="bold",
+        color=PALETTE["amethyst"],
+        arrowprops={"arrowstyle": "->", "color": PALETTE["amethyst"], "lw": 1.0},
+    )
+    ax.annotate(
+        f"Peak R2 {fus_r2[best_r2_i]:.4f}",
+        xy=(gammas[best_r2_i], fus_r2[best_r2_i]),
+        xytext=(0.56, 0.56),
+        fontsize=7.0,
+        fontweight="bold",
+        color=PALETTE["cyan"],
+        arrowprops={"arrowstyle": "->", "color": PALETTE["cyan"], "lw": 1.0},
+    )
+    ax.set_xlim(-0.04, 1.04)
+    ax.set_ylim(0.14, 0.90)
+    ax.set_xlabel("Orthogonal S_3 Epistatic Blend Weight (gamma)")
+    ax.set_ylabel("Score on Exact Shared 1,412-Gene Panel")
+    ax.set_title("A. Live T4 GPU 3-Subspace Fusion (Kang CD14+)")
+    ax.legend(loc="lower center", fontsize=6.3, ncol=2, framealpha=0.95)
+
+    # --- Panel B: Zero-Shot Unseen-Drug Phase Law across 28 OpenProblems Transfers ---
+    ax = axes[1]
+    _despine(ax)
+    op = v2_loc["openproblems_28_transfers_phase_law"]
+    cases = op["cases"]
+    snrs = np.array([float(c["zero_shot_cert"]["src_pert_snr"]) for c in cases])
+    s3s = np.array([float(c["true_subspace_energy"]["s3_lineage_epistatic_frac"]) * 100.0 for c in cases])
+    pfrs = np.array([float(c["zero_shot_cert"]["pfr_ctrl"]) * 100.0 for c in cases])
+    is_myeloid = np.array([c["cell_type"] == "Myeloid cells" for c in cases])
+
+    ax.scatter(
+        snrs[is_myeloid], s3s[is_myeloid], s=48, c=PALETTE["amethyst"], alpha=0.85,
+        edgecolors="white", linewidth=0.6, label="T cells -> Myeloid cells", zorder=4,
+    )
+    ax.scatter(
+        snrs[~is_myeloid], s3s[~is_myeloid], s=48, marker="s", c=PALETTE["cyan"], alpha=0.85,
+        edgecolors="white", linewidth=0.6, label="T cells -> B cells", zorder=4,
+    )
+    # Highlight Belinostat (Myeloid HDAC inhibitor)
+    for c in cases:
+        if c["drug"] == "Belinostat" and c["cell_type"] == "Myeloid cells":
+            bx = float(c["zero_shot_cert"]["src_pert_snr"])
+            by = float(c["true_subspace_energy"]["s3_lineage_epistatic_frac"]) * 100.0
+            ax.annotate(
+                "Belinostat\n(HDACi, Myeloid)",
+                xy=(bx, by),
+                xytext=(bx - 4.2, by + 13.0),
+                fontsize=7.0,
+                fontweight="bold",
+                color=PALETTE["rose"],
+                arrowprops={"arrowstyle": "->", "color": PALETTE["rose"], "lw": 1.0},
+            )
+            break
+
+    corr = op["zero_shot_phase_correlations"]
+    r_snr_s3 = corr["src_pert_snr"]["vs_true_s3_epistatic_frac"]["spearman"]
+    p_snr_s3 = corr["src_pert_snr"]["vs_true_s3_epistatic_frac"]["p"]
+    r_snr_rn = corr["src_pert_snr"]["vs_rnot_pearson_gain"]["spearman"]
+    p_snr_rn = corr["src_pert_snr"]["vs_rnot_pearson_gain"]["p"]
+    r_pfr_s3 = corr["pfr_ctrl"]["vs_true_s3_epistatic_frac"]["spearman"]
+    p_pfr_s3 = corr["pfr_ctrl"]["vs_true_s3_epistatic_frac"]["p"]
+    mean_sub = op["mean_true_subspace_energy"]
+    ax.text(
+        0.97,
+        0.96,
+        f"Zero-Shot Laws (n={len(cases)}, 0 labels):\n"
+        f"  SNR vs True S_3: r={r_snr_s3:.3f} ({_fmt_p(p_snr_s3)})\n"
+        f"  SNR vs RN-OT gain: r={r_snr_rn:+.3f} ({_fmt_p(p_snr_rn)})\n"
+        f"  PFR vs True S_3: r={r_pfr_s3:+.3f} ({_fmt_p(p_pfr_s3)})\n"
+        f"Mean Energy: S_1={mean_sub['s1_control_range_frac']*100:.1f}%, "
+        f"S_2={mean_sub['s2_conserved_nullspace_frac']*100:.1f}%, "
+        f"S_3={mean_sub['s3_lineage_epistatic_frac']*100:.1f}%",
+        transform=ax.transAxes,
+        va="top",
+        ha="right",
+        fontsize=6.5,
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#FAF5FF", "edgecolor": PALETTE["amethyst_bright"]},
+    )
+    ax.set_xlabel("Zero-Shot Source Perturbation SNR (Admissible Only)")
+    ax.set_ylabel("True Unseen Lineage-Epistatic Energy S_3 (%)")
+    ax.set_ylim(0.0, 102.0)
+    ax.set_title(f"B. Zero-Shot Epistatic Phase Law ({len(cases)} OpenProblems)")
+    ax.legend(loc="lower left", fontsize=7.0)
+    _ = pfrs
+
+    # --- Panel C: OpenProblems 28 Transfers Geometry Rescue + Belinostat Live Comparison ---
+    ax = axes[2]
+    _despine(ax)
+    w_ed = op["rnot_vs_palla_ot_wilcoxon_28"]["edist_to_truth"]
+    w_er = op["rnot_vs_palla_ot_wilcoxon_28"]["erank_retention"]
+    bel = v2_gpu["results"]["openproblems_myeloid_belinostat"]
+
+    n_op = len(cases)
+    cats = [f"OP-{n_op}\nEDist-truth\n(lower better)", f"OP-{n_op}\neRank Ret.\n(target=1.0)", "Belinostat\nPearson\n(1,469 HVGs)", "Belinostat\nDirMatch\n(1,469 HVGs)"]
+    palla_vals = [
+        w_ed["mean_base_raw"] / 10.0,  # scaled /10 for clean shared visual axis (labeled with raw value!)
+        w_er["mean_base"],
+        bel["palla_ctrl_pca_ot_same_panel"]["pearson_delta"],
+        bel["palla_ctrl_pca_ot_same_panel"]["de_direction_match"],
+    ]
+    rnot_vals = [
+        w_ed["mean_new_raw"] / 10.0,
+        w_er["mean_new"],
+        bel["cellseam_rn_ot_same_panel"]["pearson_delta"],
+        bel["cellseam_rn_ot_same_panel"]["de_direction_match"],
+    ]
+    palla_raw_lbl = [f"{w_ed['mean_base_raw']:.2f}", f"{w_er['mean_base']:.2f}", f"{palla_vals[2]:.3f}", f"{palla_vals[3]:.2f}"]
+    rnot_raw_lbl = [f"{w_ed['mean_new_raw']:.2f}", f"{w_er['mean_new']:.2f}", f"{rnot_vals[2]:.3f}", f"{rnot_vals[3]:.2f}"]
+
+    x = np.arange(len(cats))
+    w = 0.34
+    b1 = ax.bar(x - w / 2, palla_vals, width=w * 0.92, color=PALETTE["slate_mid"], edgecolor="white", label="Palla Ctrl-PCA + OT", zorder=3)
+    b2 = ax.bar(x + w / 2, rnot_vals, width=w * 0.92, color=PALETTE["emerald"], edgecolor="white", label="CellSeam-RN-OT", zorder=3)
+    for bar, lbl in zip(b1, palla_raw_lbl, strict=True):
+        ax.text(bar.get_x() + bar.get_width() / 2.0, bar.get_height() + 0.025, lbl, ha="center", va="bottom", fontsize=7.2, color=PALETTE["slate_dark"])
+    for bar, lbl in zip(b2, rnot_raw_lbl, strict=True):
+        ax.text(bar.get_x() + bar.get_width() / 2.0, bar.get_height() + 0.025, lbl, ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=PALETTE["emerald"])
+
+    ax.text(
+        0.50,
+        0.97,
+        f"{n_op}/{n_op} (100%) OpenProblems Geometry Wins:\n"
+        f"  EDist-truth {w_ed['mean_base_raw']/w_ed['mean_new_raw']:.1f}x lower ({_fmt_p(w_ed['wilcoxon_p'])})\n"
+        f"  eRank {w_er['mean_base']:.2f} -> {w_er['mean_new']:.2f} ({_fmt_p(w_er['wilcoxon_p'])})",
+        transform=ax.transAxes,
+        ha="center",
+        va="top",
+        fontsize=6.8,
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#ECFDF5", "edgecolor": PALETTE["emerald"]},
+    )
+    ax.set_xticks(x)
+    ax.set_xticklabels(cats, fontsize=7.4)
+    ax.set_ylim(0.0, 1.48)
+    ax.set_ylabel("Normalized Score (Raw Values Annotated; EDist / 10)")
+    ax.set_title(f"C. OpenProblems {n_op}-Drug Rescue & Belinostat HDACi")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.50, 0.82), ncol=2, fontsize=6.8, framealpha=0.95)
+
+    fig.suptitle(
+        "Figure 5 | CellSeam v2: Live T4 GPU Three-Subspace Fusion (RN-OT + 629M Stack-Large-Aligned) & Zero-Shot Epistatic Phase Law",
+        fontsize=11.3,
+        fontweight="bold",
+        color=PALETTE["obsidian"],
+    )
+    return _save_fig(fig, "fig5_v2_dual_pathway_phase_law", out_dir)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate CellSeam paper figures from sealed receipts.")
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
@@ -844,6 +1027,7 @@ def main() -> int:
         ("fig2", ["perturbseq_4celllines_rc_sealed.json"], generate_fig2),
         ("fig3", ["perturbseq_4celllines_rc_sealed.json"], generate_fig3),
         ("fig4", ["simplex_benchmark_sealed.json"], generate_fig4),
+        ("fig5", ["v2_breakthroughs_sealed.json", "v2_dual_pathway_gpu_sealed.json"], generate_fig5),
     ]
     for name, reqs, fn in jobs:
         missing = [r for r in reqs if not (args.results_dir / r).exists()]

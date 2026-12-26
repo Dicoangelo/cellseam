@@ -1,0 +1,38 @@
+diff --git a/src/stack/models/core/inference.py b/src/stack/models/core/inference.py
+index abbdea7..90087e0 100644
+--- a/src/stack/models/core/inference.py
++++ b/src/stack/models/core/inference.py
+@@ -155,8 +155,8 @@ class InferenceMixin:
+                 gene_attn_mask = gene_attn_mask.unsqueeze(0).unsqueeze(0)
+ 
+             mask = torch.zeros(batch_size_curr, n_cells_batch, n_genes, dtype=torch.bool, device=device)
+-            #n_genes_to_mask = int(n_genes * mask_rate)
+-            n_genes_to_mask = 0
++            safe_mask_rate = float(min(max(mask_rate, 0.0), 1.0))
++            n_genes_to_mask = int(n_genes * safe_mask_rate) if (cell_ratio == 0 and safe_mask_rate > 0.0) else 0
+             mask_indices = torch.randperm(n_genes, device=device)[:n_genes_to_mask]
+             if n_genes_to_mask > 0:
+                 mask[:, :, mask_indices] = True
+@@ -696,11 +696,17 @@ class InferenceMixin:
+                 cell_indices_to_keep = np.zeros(is_test_cell_mask.sum(), dtype=bool)
+                 cell_indices_to_keep[~is_masked] = True
+                 
+-                unmask_rate = (is_masked.sum() / is_masked.shape[0] - mask_rate) * is_masked.shape[0] / is_masked.sum()
+-                cell_indices_to_keep[is_masked] = new_test_logit[is_masked]>np.quantile(new_test_logit[is_masked],unmask_rate)
+-                #cell_indices_to_keep[new_test_logit>np.quantile(new_test_logit,mask_rate)] = True
+-                is_masked[~cell_indices_to_keep] = False
+-                is_masked[new_test_logit>0] = True
++                n_masked = int(is_masked.sum())
++                if n_masked > 0:
++                    raw_unmask_rate = (n_masked / is_masked.shape[0] - mask_rate) * is_masked.shape[0] / n_masked
++                    unmask_rate = float(np.clip(raw_unmask_rate, 0.0, 1.0))
++                    if unmask_rate >= 1.0:
++                        cell_indices_to_keep[is_masked] = True
++                    elif unmask_rate > 0.0:
++                        thresh = float(np.quantile(new_test_logit[is_masked], 1.0 - unmask_rate))
++                        cell_indices_to_keep[is_masked] = new_test_logit[is_masked] >= thresh
++                # Enforce strict monotone unmasking (eliminates negative quantile crash & re-mask livelock)
++                is_masked[cell_indices_to_keep] = False
+             result = align_result_to_adata_numpy(result, test_adata, genelist_path, gene_name_col, cell_indices_to_keep=cell_indices_to_keep)
+             
+             from scipy.sparse import csr_matrix

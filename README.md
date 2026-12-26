@@ -1,10 +1,10 @@
 # CellSeam
 
 [![CI](https://github.com/Dicoangelo/cellseam/actions/workflows/ci.yml/badge.svg)](https://github.com/Dicoangelo/cellseam/actions/workflows/ci.yml)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dicoangelo/cellseam/blob/main/notebooks/cellseam_stack_large_colab.ipynb)
-[![Lean 4.12](https://img.shields.io/badge/Lean%204.12-22%20Theorems%20%7C%200%20Sorry-4c1)](lean/CellSeam/)
-[![Z3 QF_NRA](https://img.shields.io/badge/Z3%20QF__NRA-9%2F9%20Proofs-blue)](cellseam/formal_z3.py)
-[![Receipts](https://img.shields.io/badge/Ed25519%20%2B%20Merkle-8%2F8%20VALID-brightgreen)](results/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dicoangelo/cellseam/blob/main/notebooks/cellseam_v2_dual_pathway_colab.ipynb)
+[![Lean 4.12](https://img.shields.io/badge/Lean%204.12-26%20Theorems%20%7C%200%20Sorry-4c1)](lean/CellSeam/)
+[![Z3 QF_NRA](https://img.shields.io/badge/Z3%20QF__NRA-12%2F12%20Proofs-blue)](cellseam/formal_z3.py)
+[![Receipts](https://img.shields.io/badge/Ed25519%20%2B%20Merkle-10%2F10%20VALID-brightgreen)](results/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Proof-Carrying Epistemic and Geometric Compiler for Virtual Cell Foundation Models (Arc Stack) and Tabular Foundation Models (Palla et al.)**
@@ -25,8 +25,8 @@ Every number below is read directly from cryptographically sealed JSON receipts 
 ### Formal Verification & Static Code Audit
 | Artifact | Verified Result | Sealed Receipt |
 | :--- | :--- | :--- |
-| **Tier-A Lean 4.12 + Mathlib** | `22` theorems across 4 modules (`Prelude`, `NullspaceSeam`, `ObliqueNMFParadox`, `SimplexAndRouting`), `0 sorry`, `0 warnings`, strictly standard axioms `{propext, Quot.sound, Classical.choice}` | `results/formal_verification_sealed.json` |
-| **Tier-B Z3 5.5.0 QF_NRA** | `9 / 9` two-phase `SAT -> UNSAT` formal proofs with explicit rational witnesses | `results/formal_verification_sealed.json` |
+| **Tier-A Lean 4.12 + Mathlib** | `26` theorems across 5 modules (`Prelude`, `NullspaceSeam`, `ObliqueNMFParadox`, `SimplexAndRouting`, `V2TransductiveAndFusion`), `0 sorry`, `0 warnings`, strictly standard axioms `{propext, Quot.sound, Classical.choice}` | `results/formal_verification_sealed.json` |
+| **Tier-B Z3 5.5.0 QF_NRA** | `12 / 12` two-phase `SAT -> UNSAT` formal proofs with explicit rational witnesses | `results/formal_verification_sealed.json` |
 | **ArcInstitute/stack Audit** | `6` line-pinned code/epistemic seams (`inference.py:159, 166, 230, 613, 699-703`; `losses.py:65`), including formal Lean Thm 19 + Python crash reproducer for `STACK-SEAM-05` (`unmask_rate < 0`) | `results/stack_code_audit_sealed.json` |
 
 ### Scale 1: Single-Cell Cross-Cell-Type Transfer & OpenProblems LODO Router
@@ -76,7 +76,9 @@ On pooled `n = 133` biopsy-level Wilcoxon tests, `CellSeam CLR-Simplex` rejects 
 
 ---
 
-## Publication Figures (Generated Strictly From Sealed Receipts)
+- **CellSeam v2 Live T4 GPU Three-Subspace Fusion & Zero-Shot Epistatic Phase Law (`results/v2_breakthroughs_sealed.json`, `results/v2_dual_pathway_gpu_sealed.json`):** Across 27 real OpenProblems Donor 1 cross-lineage drug transfers (`32,530` cells), true perturbation energy decomposes into `53.3%` control range `S_1`, `3.6%` conserved nullspace `S_2`, and **`43.1%` unseen lineage-epistatic complement `S_3`**, predicted zero-shot by source SNR (`Spearman r = -0.654`, `p = 2.18e-4`; `RN-OT` gain `r = +0.553`, `p = 2.79e-3`), while `CellSeam-RN-OT` wins `27/27` (`100%`) geometry tests (`EDist-truth 9.03 -> 1.62`, `p = 1.49e-8`; Belinostat Myeloid Pearson `0.149 -> 0.452`). Projecting live 629M `Stack-Large-Aligned` strictly into `S_3` (orthogonality error `2.3e-14`) on a free Colab Tesla T4 beats **both** standalone `Stack-Large-Aligned` and standalone `CellSeam-RN-OT` simultaneously on Kang 2018 CD14+ Monocytes (exact shared 1,412 HVGs: **Pearson `0.7581`** vs `0.7046`/`0.6874`, **`R2 0.5158`** vs `0.4418`/`0.3801`, **`Rec@100 0.570`** vs `0.510`/`0.470`, **`Dir 0.900`**).
+
+## Publication Figures (Generated Strictly From 10 Sealed Receipts)
 
 Every panel below is compiled directly from fail-closed verified receipts in `results/*_sealed.json` via `python paper/generate_figures.py` with zero hardcoded numbers:
 
@@ -86,22 +88,25 @@ Every panel below is compiled directly from fail-closed verified receipts in `re
 | **Scale 2B: MP-DOpt Support Curation** | **Scales 3 & 4: Low-SNR Shrinkage & Compositional Simplex** |
 | ![Scale 2B MP-DOpt Support Curation](paper/figures/fig3_scale2b_mp_dopt_curation.png) | ![Scales 3 and 4 Low-SNR Shrinkage and Smillie UC Simplex](paper/figures/fig4_scale3_4_lowsnr_simplex.png) |
 
+**CellSeam v2: Live T4 GPU Three-Subspace Fusion & Zero-Shot Epistatic Phase Law**
+![CellSeam v2 Live T4 GPU Three-Subspace Fusion and Zero-Shot Epistatic Phase Law](paper/figures/fig5_v2_dual_pathway_phase_law.png)
+
 ---
 
 ## Quickstart
 
 ```bash
-# 1. Verify all 22 Lean 4.12 theorems + 9 Z3 QF_NRA proofs
+# 1. Verify all 26 Lean 4.12 theorems + 12 Z3 QF_NRA proofs
 cellseam verify-formal
 
-# 2. Verify all 8 cryptographically sealed Ed25519 + RFC 6962 Merkle receipts offline
+# 2. Verify all 10 cryptographically sealed Ed25519 + RFC 6962 Merkle receipts offline
 cellseam verify-receipts results/*_sealed.json
 
-# 3. Run full test suite (15 tests incl. adversarial zero-leakage + Lean #print axioms) & lint
+# 3. Run full test suite (19 tests incl. adversarial zero-leakage + Lean #print axioms) & lint
 pytest -v tests/
 ruff check cellseam/ tests/ paper/
 
-# 4. Regenerate all 4 publication figures strictly from sealed JSON receipts
+# 4. Regenerate all 5 publication figures strictly from sealed JSON receipts
 python paper/generate_figures.py
 ```
 

@@ -12,4 +12,5 @@ out/*.h5ad
 out/*.npy
 docs/YASH_OUTREACH_BRIEF.md
 docs/NEURIPS_PROCEEDINGS_PLAN.md
+paper/templates/
 .DS_Store
