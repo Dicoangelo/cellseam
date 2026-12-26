@@ -266,6 +266,76 @@ def run_z3_formal_suite() -> dict[str, Any]:
         )
     )
 
+    # 10. V2 Three-Subspace Orthogonal Drift Isolation (Lean Theorem 23)
+    r1, r2, e3, e3_new = z3.Reals("r1 r2 e3 e3_new")
+    hyp10 = z3.And(r1 >= 0, r2 >= 0, e3 > 0, e3_new >= 0, e3_new < e3)
+    prop10 = (r1 + r2 + e3_new) < (r1 + r2 + e3)
+    s10_sat = z3.Solver()
+    s10_sat.add(hyp10, prop10)
+    r10_sat = str(s10_sat.check())
+    w10 = _model_to_dict(s10_sat.model(), [r1, r2, e3, e3_new]) if r10_sat == "sat" else {}
+    s10_unsat = z3.Solver()
+    s10_unsat.add(hyp10, z3.Not(prop10))
+    r10_unsat = str(s10_unsat.check())
+    checks.append(
+        Z3CheckResult(
+            name="v2_three_subspace_orthogonal_drift_isolation",
+            phase1_sat=r10_sat,
+            phase2_unsat=r10_unsat,
+            verified=(r10_sat == "sat" and r10_unsat == "unsat"),
+            witness=w10,
+            description="Orthogonal S_3 projection isolates S_1+S_2 error and guarantees strict loss drop whenever e3_new < e3.",
+        )
+    )
+
+    # 11. V2 Transductive I-Optimal Sherman-Morrison Strict Variance Reduction (Lean Theorem 24)
+    q_nsq, lev_i, t_old = z3.Reals("q_nsq lev_i t_old")
+    delta_i = q_nsq / (1 + lev_i)
+    hyp11 = z3.And(q_nsq > 0, lev_i >= 0, t_old > 0)
+    prop11 = z3.And(delta_i > 0, delta_i <= q_nsq, t_old - delta_i < t_old)
+    s11_sat = z3.Solver()
+    s11_sat.add(hyp11, prop11)
+    r11_sat = str(s11_sat.check())
+    w11 = _model_to_dict(s11_sat.model(), [q_nsq, lev_i, t_old]) if r11_sat == "sat" else {}
+    s11_unsat = z3.Solver()
+    s11_unsat.add(hyp11, z3.Not(prop11))
+    r11_unsat = str(s11_unsat.check())
+    checks.append(
+        Z3CheckResult(
+            name="v2_transductive_iopt_strict_variance_reduction",
+            phase1_sat=r11_sat,
+            phase2_unsat=r11_unsat,
+            verified=(r11_sat == "sat" and r11_unsat == "unsat"),
+            witness=w11,
+            description="MP-IOpt Sherman-Morrison update strictly lowers target predictive trace variance by q_nsq/(1+lev) in (0, q_nsq].",
+        )
+    )
+
+    # 12. V2 Epistatic Fusion Bayes-Optimal Gamma Strict Gain (Lean Theorem 26)
+    e_epi, b_epi = z3.Reals("e_epi b_epi")
+    g_opt = e_epi / (e_epi + b_epi)
+    l_rnot = e_epi
+    l_fus = (1 - g_opt) ** 2 * e_epi + g_opt ** 2 * b_epi
+    hyp12 = z3.And(e_epi > 0, b_epi >= 0)
+    prop12 = l_fus < l_rnot
+    s12_sat = z3.Solver()
+    s12_sat.add(hyp12, prop12)
+    r12_sat = str(s12_sat.check())
+    w12 = _model_to_dict(s12_sat.model(), [e_epi, b_epi]) if r12_sat == "sat" else {}
+    s12_unsat = z3.Solver()
+    s12_unsat.add(hyp12, z3.Not(prop12))
+    r12_unsat = str(s12_unsat.check())
+    checks.append(
+        Z3CheckResult(
+            name="v2_epistatic_fusion_optimal_gamma_strict_gain",
+            phase1_sat=r12_sat,
+            phase2_unsat=r12_unsat,
+            verified=(r12_sat == "sat" and r12_unsat == "unsat"),
+            witness=w12,
+            description="At Bayes-optimal gamma* = e_epi/(e_epi+b_epi), Three-Subspace Fusion strictly beats RN-OT whenever e_epi > 0.",
+        )
+    )
+
     n_passed = sum(1 for c in checks if c.verified)
     return {
         "z3_version": z3.get_version_string(),

@@ -9,9 +9,10 @@
       "Prelude",
       "NullspaceSeam",
       "ObliqueNMFParadox",
-      "SimplexAndRouting"
+      "SimplexAndRouting",
+      "V2TransductiveAndFusion"
     ],
-    "lean4_theorems": 22,
+    "lean4_theorems": 26,
     "z3_suite": {
       "all_verified": true,
       "checks": [
@@ -124,10 +125,46 @@
             "n_masked": "1",
             "n_total": "3"
           }
+        },
+        {
+          "description": "Orthogonal S_3 projection isolates S_1+S_2 error and guarantees strict loss drop whenever e3_new < e3.",
+          "name": "v2_three_subspace_orthogonal_drift_isolation",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "e3": "1",
+            "e3_new": "0",
+            "r1": "0",
+            "r2": "0"
+          }
+        },
+        {
+          "description": "MP-IOpt Sherman-Morrison update strictly lowers target predictive trace variance by q_nsq/(1+lev) in (0, q_nsq].",
+          "name": "v2_transductive_iopt_strict_variance_reduction",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "lev_i": "0",
+            "q_nsq": "1",
+            "t_old": "1"
+          }
+        },
+        {
+          "description": "At Bayes-optimal gamma* = e_epi/(e_epi+b_epi), Three-Subspace Fusion strictly beats RN-OT whenever e_epi > 0.",
+          "name": "v2_epistatic_fusion_optimal_gamma_strict_gain",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "b_epi": "0",
+            "e_epi": "1"
+          }
         }
       ],
-      "passed_checks": 9,
-      "total_checks": 9,
+      "passed_checks": 12,
+      "total_checks": 12,
       "z3_version": "5.5.0"
     }
   },
@@ -135,8 +172,8 @@
     "artifact_type": "cellseam_formal_verification",
     "key_id": "cellseam-ed25519-v1",
     "leaf_count": 6,
-    "merkle_root_hex": "b8acb9c2541863ebbb44ea5b7b7ed3b15a806ca788378b1c29c8fd2b586bf2a0",
-    "payload_sha256": "e359ee1496a7c922491537170f54d196dfbf09ea472de56fc59c3657ebd69a3f",
+    "merkle_root_hex": "e08121af09f244b47737697d41614b44289c2c24eadf367c28539086ad0cb7d0",
+    "payload_sha256": "9828279ebc4d0f079f463569afe9e5f400f7f690bfd5f3a0e2f780e22afd3e0c",
     "pqc_reserved_alg": "ML-DSA-65",
     "pqc_sig": null,
     "public_key_hex": "56ecb73cf39be52978228d7ef4182d20758934c069dc97b3c5bf9ed1f48b9756",
@@ -148,7 +185,7 @@
       "proves_no_data_exfiltration": false,
       "zero_test_leakage_protocol": true
     },
-    "signature_hex": "f36dd9a7a7cad5261814aaaaa26e45cffb97c577a5cdbcf0dfa7a3a1b8e3d8e7d95ec48f9e5ff5464517a64efb38ee2efd7f6c13779c81a67cf999a317e93808",
-    "timestamp_utc": "2026-12-25T21:53:15Z"
+    "signature_hex": "7a205a9b42d539db06637a50d1883e75293569cdebc4d6f97acbb9774dce8749ec4db0f29eee59070822252099e54b0e92cee98601a374afeea186fbb788f502",
+    "timestamp_utc": "2026-12-26T23:25:05Z"
   }
 }

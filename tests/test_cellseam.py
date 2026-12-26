@@ -59,8 +59,8 @@ STANDARD_LEAN_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 def test_z3_formal_suite_all_verified() -> None:
     res = run_z3_formal_suite()
     assert res["all_verified"] is True
-    assert res["passed_checks"] == 9
-    assert res["total_checks"] == 9
+    assert res["passed_checks"] == 12
+    assert res["total_checks"] == 12
     for chk in res["checks"]:
         assert chk["phase1_sat"] == "sat"
         assert chk["phase2_unsat"] == "unsat"
@@ -477,7 +477,13 @@ def test_lean4_zero_sorry_and_standard_axioms_only() -> None:
     """Confirm 0 sorry, 0 custom axioms, and clean build across all 4 Lean 4 modules."""
     lean_dir = REPO_ROOT / "lean"
     src_dir = lean_dir / "CellSeam"
-    modules = ["Prelude.lean", "NullspaceSeam.lean", "ObliqueNMFParadox.lean", "SimplexAndRouting.lean"]
+    modules = [
+        "Prelude.lean",
+        "NullspaceSeam.lean",
+        "ObliqueNMFParadox.lean",
+        "SimplexAndRouting.lean",
+        "V2TransductiveAndFusion.lean",
+    ]
 
     theorems: list[str] = []
     for mod in modules:
@@ -498,7 +504,7 @@ def test_lean4_zero_sorry_and_standard_axioms_only() -> None:
             if m:
                 theorems.append(m.group(1))
 
-    assert len(theorems) >= 22, f"Expected >= 22 Lean theorems, found {len(theorems)}"
+    assert len(theorems) >= 26, f"Expected >= 26 Lean theorems, found {len(theorems)}"
 
     if shutil.which("lake") is None:
         pytest.skip("lake binary not found on PATH")
@@ -520,6 +526,7 @@ def test_lean4_zero_sorry_and_standard_axioms_only() -> None:
         "import CellSeam.NullspaceSeam",
         "import CellSeam.ObliqueNMFParadox",
         "import CellSeam.SimplexAndRouting",
+        "import CellSeam.V2TransductiveAndFusion",
     ] + [f"#print axioms CellSeam.{thm}" for thm in theorems]
 
     chk = subprocess.run(
@@ -532,7 +539,9 @@ def test_lean4_zero_sorry_and_standard_axioms_only() -> None:
     )
     assert chk.returncode == 0, f"Lean axiom check failed:\n{chk.stdout}\n{chk.stderr}"
 
-    stdout_lines = [ln.strip() for ln in chk.stdout.splitlines() if ln.strip()]
+    # Lean pretty-printer may wrap long theorem axiom lines across multiple lines; normalize first.
+    normalized = re.sub(r"\n\s+", " ", chk.stdout)
+    stdout_lines = [ln.strip() for ln in normalized.splitlines() if ln.strip()]
     assert len(stdout_lines) == len(theorems), (
         f"Expected {len(theorems)} axiom lines, got {len(stdout_lines)}:\n{chk.stdout}"
     )
@@ -548,3 +557,98 @@ def test_lean4_zero_sorry_and_standard_axioms_only() -> None:
         assert used.issubset(STANDARD_LEAN_AXIOMS), (
             f"Theorem {thm} uses non-standard axioms: {used - STANDARD_LEAN_AXIOMS}"
         )
+
+
+# ---------------------------------------------------------------------------
+# CellSeam v2 Tests: MP-IOpt, Three-Subspace Fusion, Patched Unmasking, Zero-Shot Phase Law
+# ---------------------------------------------------------------------------
+
+
+def test_v2_transductive_iopt_monotone_trace_drop_and_coverage() -> None:
+    from cellseam.transductive_prompt import select_mp_iopt
+
+    rng = np.random.default_rng(2027)
+    X_src = rng.normal(size=(160, 40)).astype(np.float32)
+    X_query = (rng.normal(scale=0.5, size=(80, 40)) + 1.5).astype(np.float32)
+    idx, meta = select_mp_iopt(X_src, 32, X_query=X_query)
+    assert len(idx) == 32
+    assert len(np.unique(idx)) == 32
+    assert meta["final_iopt_trace"] < meta["initial_iopt_trace"]
+    assert meta["trace_reduction_frac"] > 0.50
+    assert meta["cum_iopt_trace_reduction"] > 0.0
+
+
+def test_v2_three_subspace_fusion_pythagorean_isolation() -> None:
+    from cellseam.epistatic_fusion import three_subspace_epistatic_fusion
+
+    rng = np.random.default_rng(77)
+    G = 80
+    V = np.linalg.qr(rng.normal(size=(G, 10)))[0].T  # (10, G) orthonormal control basis
+    delta_src = rng.normal(size=G)
+    # Build exact true components in S_1, S_2, S_3
+    Q_ctrl = V.T
+    p1 = lambda x: Q_ctrl @ (Q_ctrl.T @ x)
+    u2 = delta_src - p1(delta_src)
+    u2 = u2 / np.linalg.norm(u2)
+    p2 = lambda x: float(np.dot(u2, x)) * u2
+
+    true_s1 = p1(rng.normal(size=G))
+    true_s2 = p2(rng.normal(size=G))
+    raw_s3 = rng.normal(size=G)
+    true_s3 = raw_s3 - p1(raw_s3) - p2(raw_s3)
+    delta_true = true_s1 + true_s2 + true_s3
+
+    # RN-OT nails S_1 + S_2 but misses S_3; Bio-FM has huge drift in S_1 + S_2 but nails S_3
+    delta_rnot = true_s1 + true_s2
+    delta_biofm = 5.0 * true_s1 - 4.0 * true_s2 + 0.9 * true_s3
+
+    fused, meta = three_subspace_epistatic_fusion(
+        V, delta_src, delta_rnot, delta_biofm, gamma_epistatic=0.8, alpha_range_blend=0.0
+    )
+    assert meta["orthogonality_max_inner"] < 1e-10
+    mse_rnot = float(np.mean((delta_rnot - delta_true) ** 2))
+    mse_biofm = float(np.mean((delta_biofm - delta_true) ** 2))
+    mse_fused = float(np.mean((fused - delta_true) ** 2))
+    assert mse_fused < mse_rnot
+    assert mse_fused < mse_biofm
+
+
+def test_v2_safe_monotone_unmask_eliminates_seam05_crash() -> None:
+    from cellseam.epistatic_fusion import safe_monotone_unmask_step
+
+    # Exact crash case from Lean Thm 19: n_masked=15, n_total=100, target_mask_rate=0.20 -> raw < 0
+    is_masked = np.zeros(100, dtype=bool)
+    is_masked[:15] = True
+    logits = np.linspace(-2.0, 2.0, 100)
+    keep, next_masked, meta = safe_monotone_unmask_step(is_masked, logits, target_mask_rate=0.20)
+    assert meta["raw_unmask_rate"] < 0.0
+    assert 0.0 <= meta["safe_unmask_rate"] <= 1.0
+    assert meta["monotone_preserved"] == 1.0
+    assert np.all(next_masked <= is_masked)
+    assert keep.sum() >= (~is_masked).sum()
+
+    # Final step target_mask_rate=0.0 must unmask every remaining cell cleanly
+    keep_f, next_f, meta_f = safe_monotone_unmask_step(is_masked, logits, target_mask_rate=0.0)
+    assert int(next_f.sum()) == 0
+    assert int(keep_f.sum()) == 100
+    assert meta_f["monotone_preserved"] == 1.0
+
+
+def test_v2_zero_shot_epistatic_certificate_detects_lineage_and_rank_regime() -> None:
+    from cellseam.epistatic_fusion import zero_shot_epistatic_certificate
+
+    rng = np.random.default_rng(123)
+    G = 60
+    src_ctrl = rng.normal(scale=0.5, size=(120, G)).astype(np.float32)
+    tgt_ctrl = rng.normal(scale=0.5, size=(120, G)).astype(np.float32)
+    # High-rank orthogonal perturbation vs low-rank in-range shift
+    src_pert_highrank = (src_ctrl + rng.normal(scale=1.2, size=(120, G))).astype(np.float32)
+    cert = zero_shot_epistatic_certificate(src_ctrl, src_pert_highrank, tgt_ctrl, n_pca=10, seed=42)
+    assert 0.0 <= float(cert["pfr_ctrl"]) <= 1.0
+    assert float(cert["erank_expansion_ratio"]) > 0.0
+    assert 0.0 <= float(cert["lineage_mean_sin_theta"]) <= 1.0
+    assert cert["predicted_regime"] in {
+        "RANGE_TABULAR_FM",
+        "CONSERVED_NULLSPACE_RNOT",
+        "LINEAGE_EPISTATIC_BIO_FM_OR_FUSION",
+    }

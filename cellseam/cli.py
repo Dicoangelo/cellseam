@@ -70,7 +70,13 @@ def cmd_verify_formal(args: argparse.Namespace) -> int:
     out = {
         "lean4_build_passed": lean_ok,
         "lean4_theorems": n_theorems,
-        "lean4_modules": ["Prelude", "NullspaceSeam", "ObliqueNMFParadox", "SimplexAndRouting"],
+        "lean4_modules": [
+            "Prelude",
+            "NullspaceSeam",
+            "ObliqueNMFParadox",
+            "SimplexAndRouting",
+            "V2TransductiveAndFusion",
+        ],
         "lean4_log_tail": lean_stdout.splitlines()[-6:] if lean_stdout else [],
         "z3_suite": z3_res,
         "all_verified": bool(lean_ok and z3_res["all_verified"]),

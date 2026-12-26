@@ -31,8 +31,8 @@ jobs:
       - name: Verify all 8 Ed25519 + RFC 6962 Merkle sealed receipts
         run: cellseam verify-receipts results/*_sealed.json
 
-      - name: Run Z3 QF_NRA formal suite (9/9 SAT -> UNSAT)
-        run: python -c "import json; from cellseam.formal_z3 import run_z3_formal_suite; r = run_z3_formal_suite(); print(json.dumps(r, indent=2)); assert r['all_verified'] and r['passed_checks'] == 9"
+      - name: Run Z3 QF_NRA formal suite (12/12 SAT -> UNSAT)
+        run: python -c "import json; from cellseam.formal_z3 import run_z3_formal_suite; r = run_z3_formal_suite(); print(json.dumps(r, indent=2)); assert r['all_verified'] and r['passed_checks'] == 12"
 
       - name: Run unit & adversarial zero-leakage test suite
         run: pytest -v tests/
