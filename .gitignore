@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+catboost_info/
+external/
+data/
+lean/.lake/
+out/*.h5ad
+out/*.npy
+docs/YASH_OUTREACH_BRIEF.md
+docs/NEURIPS_PROCEEDINGS_PLAN.md
+.DS_Store

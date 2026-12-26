@@ -1,0 +1,937 @@
+{
+  "payload": {
+    "cd4_gw_summary": {
+      "CatBoost": {
+        "cosine_top20": -0.015386931513290195,
+        "n_runs": 10,
+        "relmse_top20": 0.85558286260811
+      },
+      "Mean Baseline": {
+        "cosine_top20": -0.02647518579767742,
+        "n_runs": 10,
+        "relmse_top20": 0.8650944089752238
+      },
+      "PRESAGE": {
+        "cosine_top20": -0.09274851641456147,
+        "n_runs": 10,
+        "relmse_top20": 0.861404408770818
+      },
+      "TabICL": {
+        "cosine_top20": -0.03278530890704668,
+        "n_runs": 10,
+        "relmse_top20": 0.8656650325166627
+      },
+      "TabPFN": {
+        "cosine_top20": 0.10780745309030329,
+        "n_runs": 10,
+        "relmse_top20": 0.8482373289067189
+      },
+      "scGPT": {
+        "cosine_top20": -0.354951207664336,
+        "n_runs": 10,
+        "relmse_top20": 0.9973592818932552
+      },
+      "scLAMBDA": {
+        "cosine_top20": -0.055873197259105056,
+        "n_runs": 10,
+        "relmse_top20": 0.872907014923429
+      }
+    },
+    "nmf_paradox_audit": [
+      {
+        "backend": "TABICL",
+        "dataset": "nadig_hepg2",
+        "delta_cosine": 0.11031513214111321,
+        "delta_relmse": 0.06713775385029075,
+        "nmf_cosine": 0.5578208088874816,
+        "nmf_relmse": 0.4882111206442764,
+        "pca_cosine": 0.44750567674636843,
+        "pca_relmse": 0.42107336679398566
+      },
+      {
+        "backend": "TABICL",
+        "dataset": "nadig_jurkat",
+        "delta_cosine": 0.11197472214698795,
+        "delta_relmse": -0.01777863386708045,
+        "nmf_cosine": 0.5461679577827454,
+        "nmf_relmse": 0.5084937334376225,
+        "pca_cosine": 0.43419323563575746,
+        "pca_relmse": 0.526272367304703
+      },
+      {
+        "backend": "TABICL",
+        "dataset": "replogle_rpe1_essential_unfiltered",
+        "delta_cosine": 0.048598313331604026,
+        "delta_relmse": -0.03332731166443148,
+        "nmf_cosine": 0.6078927993774415,
+        "nmf_relmse": 0.40027492887623106,
+        "pca_cosine": 0.5592944860458374,
+        "pca_relmse": 0.43360224054066254
+      },
+      {
+        "backend": "TABPFN",
+        "dataset": "nadig_hepg2",
+        "delta_cosine": 0.18646765947341915,
+        "delta_relmse": 0.041790149087233885,
+        "nmf_cosine": 0.6558932423591614,
+        "nmf_relmse": 0.48705874649369924,
+        "pca_cosine": 0.4694255828857422,
+        "pca_relmse": 0.44526859740646535
+      },
+      {
+        "backend": "TABPFN",
+        "dataset": "nadig_jurkat",
+        "delta_cosine": 0.19195412993431094,
+        "delta_relmse": -0.0620750899573857,
+        "nmf_cosine": 0.6034982800483704,
+        "nmf_relmse": 0.49896948857700735,
+        "pca_cosine": 0.4115441501140594,
+        "pca_relmse": 0.561044578534393
+      },
+      {
+        "backend": "TABPFN",
+        "dataset": "replogle_rpe1_essential_unfiltered",
+        "delta_cosine": 0.051035124063491755,
+        "delta_relmse": -0.04177311964891628,
+        "nmf_cosine": 0.583554458618164,
+        "nmf_relmse": 0.4191723238711268,
+        "pca_cosine": 0.5325193345546723,
+        "pca_relmse": 0.4609454435200431
+      }
+    ],
+    "openproblems_hvg5k_replication": {
+      "bh_fdr_summary": {
+        "alpha": 0.05,
+        "n_rejected": 7,
+        "q_values": [
+          0.0046126991510391235,
+          1.0935682681990827e-138,
+          6.175041198730469e-05,
+          1.4950831731160481e-06,
+          0.00341796875,
+          1.1956981251756968e-05,
+          6.833675222543199e-136
+        ],
+        "test_names": [
+          "lodo_epistemic_pearson_vs_tfm",
+          "lodo_epistemic_pearson_vs_stack",
+          "lodo_epistemic_dir_vs_tfm",
+          "lodo_epistemic_roc_auc_vs_tfm",
+          "lodo_epistemic_prec50_vs_tfm",
+          "lodo_balanced_dir_vs_tfm",
+          "lodo_balanced_pearson_vs_stack"
+        ]
+      },
+      "donors": [
+        "Donor_1",
+        "Donor_2",
+        "Donor_3"
+      ],
+      "lodo_balanced_router": {
+        "frac_routed_to_stack": 0.04537953795379538,
+        "n_routed_to_stack": 55,
+        "routed_dir_match": 0.37756015411853944,
+        "routed_pearson": 0.5215413066557135,
+        "routed_precision_at_50": 0.012772371687143827,
+        "routed_roc_auc": 0.5993272324477512,
+        "rule": "unanimous_2donor_combined_p_plus_d_eb_k1_gt_0_and_min_p_gt_neg001",
+        "stack_compute_savings_frac": 0.9546204620462047,
+        "wilcoxon_dir_vs_tabicl": {
+          "ci95_high": 0.003693893159921337,
+          "ci95_low": 0.0013685782046061617,
+          "mean_base": 0.3750726353098217,
+          "mean_delta": 0.0024875188087177453,
+          "mean_new": 0.37756015411853944,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.7037037037037037,
+          "wilcoxon_p": 6.832560715289696e-06,
+          "win_rate": 0.03547854785478548
+        },
+        "wilcoxon_pearson_vs_stack": {
+          "ci95_high": 0.08477771144480584,
+          "ci95_low": 0.07469680614036249,
+          "mean_base": 0.441953056323616,
+          "mean_delta": 0.07958825033209757,
+          "mean_new": 0.5215413066557135,
+          "median_delta": 0.07164809355090543,
+          "n": 1212,
+          "rank_biserial": 0.8437863392162746,
+          "wilcoxon_p": 1.9524786350123425e-136,
+          "win_rate": 0.8259075907590759
+        },
+        "wilcoxon_pearson_vs_tabicl": {
+          "ci95_high": 0.0014591971815089092,
+          "ci95_low": -0.0015520821674216406,
+          "mean_base": 0.5215693467516829,
+          "mean_delta": -2.8040095969320577e-05,
+          "mean_new": 0.5215413066557135,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": -0.04155844155844156,
+          "wilcoxon_p": 0.7886119216296121,
+          "win_rate": 0.020627062706270627
+        },
+        "wilcoxon_precision_at_50_vs_tabicl": {
+          "ci95_high": 0.0035754842688101563,
+          "ci95_low": 0.0011019734626523878,
+          "mean_base": 0.010561056105610561,
+          "mean_delta": 0.0022113155815332653,
+          "mean_new": 0.012772371687143827,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.8689655172413793,
+          "wilcoxon_p": 4.170651621348733e-05,
+          "win_rate": 0.018976897689768978
+        },
+        "wilcoxon_roc_auc_vs_tabicl": {
+          "ci95_high": 0.003249260555611278,
+          "ci95_low": 0.0012612946078721426,
+          "mean_base": 0.5970903994910297,
+          "mean_delta": 0.0022368329567213877,
+          "mean_new": 0.5993272324477512,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.6831168831168831,
+          "wilcoxon_p": 1.047559177271991e-05,
+          "win_rate": 0.036303630363036306
+        }
+      },
+      "lodo_epistemic_router": {
+        "frac_routed_to_stack": 0.022277227722772276,
+        "heldout_donor_precision_dir": 0.8518518518518519,
+        "heldout_donor_precision_pearson": 0.7407407407407407,
+        "n_routed_to_stack": 27,
+        "routed_by_cell_type": {
+          "Myeloid cells": 25,
+          "NK cells": 2
+        },
+        "routed_by_drug_class": {
+          "FAK/ALK kinase inhibitor": 1,
+          "Glucocorticoid": 2,
+          "HDAC inhibitor": 12,
+          "IMiD / CRBN E3 ligase modulator": 3,
+          "Microtubule depolymerizer": 3,
+          "NSAID / COX inhibitor": 1,
+          "Other": 5
+        },
+        "routed_dir_match": 0.37657574958536677,
+        "routed_drugs": [
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Belinostat"
+          },
+          {
+            "drug_class": "Microtubule depolymerizer",
+            "n_routed_donors": 3,
+            "perturbation": "Colchicine"
+          },
+          {
+            "drug_class": "IMiD / CRBN E3 ligase modulator",
+            "n_routed_donors": 3,
+            "perturbation": "Pomalidomide"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Resminostat"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Scriptaid"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Vorinostat"
+          },
+          {
+            "drug_class": "Glucocorticoid",
+            "n_routed_donors": 2,
+            "perturbation": "Prednisolone"
+          },
+          {
+            "drug_class": "Other",
+            "n_routed_donors": 1,
+            "perturbation": "Bosutinib"
+          },
+          {
+            "drug_class": "FAK/ALK kinase inhibitor",
+            "n_routed_donors": 1,
+            "perturbation": "CEP-37440"
+          },
+          {
+            "drug_class": "Other",
+            "n_routed_donors": 1,
+            "perturbation": "Canertinib"
+          },
+          {
+            "drug_class": "Other",
+            "n_routed_donors": 1,
+            "perturbation": "GSK256066"
+          },
+          {
+            "drug_class": "Other",
+            "n_routed_donors": 1,
+            "perturbation": "IN1451"
+          },
+          {
+            "drug_class": "Other",
+            "n_routed_donors": 1,
+            "perturbation": "K-02288"
+          },
+          {
+            "drug_class": "NSAID / COX inhibitor",
+            "n_routed_donors": 1,
+            "perturbation": "Phenylbutazone"
+          }
+        ],
+        "routed_pearson": 0.5231123324095205,
+        "routed_precision_at_50": 0.011138613861386138,
+        "routed_roc_auc": 0.5986590179535883,
+        "rule": "unanimous_2donor_sign_consensus_and_eb_k1_celltype_prior_gt_0",
+        "stack_compute_savings_frac": 0.9777227722772277,
+        "wilcoxon_dir_vs_tabicl": {
+          "ci95_high": 0.002422680569737074,
+          "ci95_low": 0.0006805086158153581,
+          "mean_base": 0.3750726353098217,
+          "mean_delta": 0.0015031142755451072,
+          "mean_new": 0.37657574958536677,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.8404558404558404,
+          "wilcoxon_p": 4.410743713378906e-05,
+          "win_rate": 0.018976897689768978
+        },
+        "wilcoxon_pearson_vs_stack": {
+          "ci95_high": 0.08638225391598127,
+          "ci95_low": 0.0761470920295771,
+          "mean_base": 0.441953056323616,
+          "mean_delta": 0.08115927608590451,
+          "mean_new": 0.5231123324095205,
+          "median_delta": 0.07323532471608826,
+          "n": 1212,
+          "rank_biserial": 0.8433112045595236,
+          "wilcoxon_p": 1.5622403831415468e-139,
+          "win_rate": 0.8448844884488449
+        },
+        "wilcoxon_pearson_vs_tabicl": {
+          "ci95_high": 0.002804522582187341,
+          "ci95_low": 0.0005072203341357497,
+          "mean_base": 0.5215693467516829,
+          "mean_delta": 0.0015429856578376116,
+          "mean_new": 0.5231123324095205,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.6084656084656085,
+          "wilcoxon_p": 0.0046126991510391235,
+          "win_rate": 0.0165016501650165
+        },
+        "wilcoxon_precision_at_50_vs_tabicl": {
+          "ci95_high": 0.001073019801980196,
+          "ci95_low": 0.00016501650165016502,
+          "mean_base": 0.010561056105610561,
+          "mean_delta": 0.0005775577557755776,
+          "mean_new": 0.011138613861386138,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.9230769230769231,
+          "wilcoxon_p": 0.0029296875,
+          "win_rate": 0.009075907590759076
+        },
+        "wilcoxon_roc_auc_vs_tabicl": {
+          "ci95_high": 0.002296882838009046,
+          "ci95_low": 0.0009152531939951398,
+          "mean_base": 0.5970903994910297,
+          "mean_delta": 0.0015686184625586471,
+          "mean_new": 0.5986590179535883,
+          "median_delta": 0.0,
+          "n": 1212,
+          "rank_biserial": 0.9470899470899471,
+          "wilcoxon_p": 6.407499313354492e-07,
+          "win_rate": 0.018976897689768978
+        }
+      },
+      "n_consistent_stack_dominant_drug_celltypes": 9,
+      "n_paired_cases": 1212,
+      "oracle_route_dir_match": 0.43376946112444614,
+      "oracle_route_pearson": 0.5302225515360053,
+      "stack_mean_dir_match": 0.41750717189434644,
+      "stack_mean_pearson": 0.441953056323616,
+      "stack_mean_precision_at_50": 0.06902999211244704,
+      "stack_mean_roc_auc": 0.6260955956458379,
+      "stack_model": "STACK-HVG",
+      "tabicl_mean_dir_match": 0.3750726353098217,
+      "tabicl_mean_pearson": 0.5215693467516829,
+      "tabicl_mean_precision_at_50": 0.010561056105610561,
+      "tabicl_mean_roc_auc": 0.5970903994910297,
+      "tfm_model": "TabICL-HVG-pca100",
+      "top_consistent_stack_dominant": [
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "Microtubule depolymerizer",
+          "mean_delta": 0.18801409103579356,
+          "mean_stack_pearson": 0.44207758712405565,
+          "mean_tabicl_pearson": 0.2540634960882621,
+          "n_donors": 3,
+          "perturbation": "Colchicine"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "IMiD / CRBN E3 ligase modulator",
+          "mean_delta": 0.16128535429015925,
+          "mean_stack_pearson": 0.3089684580765429,
+          "mean_tabicl_pearson": 0.14768310378638363,
+          "n_donors": 3,
+          "perturbation": "Pomalidomide"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.14322549646864421,
+          "mean_stack_pearson": 0.3898985965298239,
+          "mean_tabicl_pearson": 0.2466731000611797,
+          "n_donors": 3,
+          "perturbation": "Belinostat"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.12217913537036829,
+          "mean_stack_pearson": 0.2790994384409011,
+          "mean_tabicl_pearson": 0.1569203030705328,
+          "n_donors": 3,
+          "perturbation": "Vorinostat"
+        },
+        {
+          "cell_type": "NK cells",
+          "drug_class": "CDK1/2 inhibitor",
+          "mean_delta": 0.11272161435269412,
+          "mean_stack_pearson": -0.012035900006794161,
+          "mean_tabicl_pearson": -0.12475751435948829,
+          "n_donors": 2,
+          "perturbation": "CGP 60474"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.09350550612001059,
+          "mean_stack_pearson": 0.3128689381907451,
+          "mean_tabicl_pearson": 0.21936343207073458,
+          "n_donors": 3,
+          "perturbation": "Scriptaid"
+        },
+        {
+          "cell_type": "B cells",
+          "drug_class": "CDK2/7/9 inhibitor",
+          "mean_delta": 0.07653306213916924,
+          "mean_stack_pearson": 0.2451549502898301,
+          "mean_tabicl_pearson": 0.16862188815066084,
+          "n_donors": 2,
+          "perturbation": "BMS-387032"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.06843508129024402,
+          "mean_stack_pearson": 0.3957715897581187,
+          "mean_tabicl_pearson": 0.3273365084678747,
+          "n_donors": 3,
+          "perturbation": "Resminostat"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "Glucocorticoid",
+          "mean_delta": 0.03672766406459318,
+          "mean_stack_pearson": 0.39421124402307967,
+          "mean_tabicl_pearson": 0.3574835799584865,
+          "n_donors": 3,
+          "perturbation": "Prednisolone"
+        }
+      ]
+    },
+    "openproblems_stack_vs_tabicl": {
+      "bh_fdr_summary": {
+        "alpha": 0.05,
+        "n_rejected": 7,
+        "q_values": [
+          0.0001754462718963623,
+          2.8760844369724646e-140,
+          0.00025371213754018146,
+          6.953875223795573e-08,
+          0.010440670907627361,
+          8.46733052177321e-06,
+          2.305719563320582e-137
+        ],
+        "test_names": [
+          "lodo_epistemic_pearson_vs_tfm",
+          "lodo_epistemic_pearson_vs_stack",
+          "lodo_epistemic_dir_vs_tfm",
+          "lodo_epistemic_roc_auc_vs_tfm",
+          "lodo_epistemic_prec50_vs_tfm",
+          "lodo_balanced_dir_vs_tfm",
+          "lodo_balanced_pearson_vs_stack"
+        ]
+      },
+      "donors": [
+        "Donor_1",
+        "Donor_2",
+        "Donor_3"
+      ],
+      "lodo_balanced_router": {
+        "frac_routed_to_stack": 0.043801652892561986,
+        "n_routed_to_stack": 53,
+        "routed_dir_match": 0.46532459414892163,
+        "routed_pearson": 0.5669942199175108,
+        "routed_precision_at_50": 0.026592514343710513,
+        "routed_roc_auc": 0.6193613202053839,
+        "rule": "unanimous_2donor_combined_p_plus_d_eb_k1_gt_0_and_min_p_gt_neg001",
+        "stack_compute_savings_frac": 0.956198347107438,
+        "wilcoxon_dir_vs_tabicl": {
+          "ci95_high": 0.0034256206523037933,
+          "ci95_low": 0.0013700684031904872,
+          "mean_base": 0.46297324013738744,
+          "mean_delta": 0.0023513540115342917,
+          "mean_new": 0.46532459414892163,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.7285921625544267,
+          "wilcoxon_p": 4.838474583870406e-06,
+          "win_rate": 0.033884297520661154
+        },
+        "wilcoxon_pearson_vs_stack": {
+          "ci95_high": 0.09483416026810099,
+          "ci95_low": 0.08346508574821718,
+          "mean_base": 0.47791585845501516,
+          "mean_delta": 0.08907836146249562,
+          "mean_new": 0.5669942199175108,
+          "median_delta": 0.07961387496135341,
+          "n": 1210,
+          "rank_biserial": 0.8483929762965683,
+          "wilcoxon_p": 6.587770180915948e-138,
+          "win_rate": 0.8256198347107438
+        },
+        "wilcoxon_pearson_vs_tabicl": {
+          "ci95_high": 0.002013889921721409,
+          "ci95_low": -0.001003691737406564,
+          "mean_base": 0.5665335230032604,
+          "mean_delta": 0.0004606969142503167,
+          "mean_new": 0.5669942199175108,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.058001397624039136,
+          "wilcoxon_p": 0.7133283297459556,
+          "win_rate": 0.02066115702479339
+        },
+        "wilcoxon_precision_at_50_vs_tabicl": {
+          "ci95_high": 0.005419475341245675,
+          "ci95_low": 0.0018492356925371282,
+          "mean_base": 0.023074380165289256,
+          "mean_delta": 0.00351813417842126,
+          "mean_new": 0.026592514343710513,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.7674418604651163,
+          "wilcoxon_p": 1.4415275041553807e-05,
+          "win_rate": 0.026446280991735537
+        },
+        "wilcoxon_roc_auc_vs_tabicl": {
+          "ci95_high": 0.0043390709150287745,
+          "ci95_low": 0.002047136786729359,
+          "mean_base": 0.616243791120246,
+          "mean_delta": 0.003117529085138034,
+          "mean_new": 0.6193613202053839,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.8378756114605171,
+          "wilcoxon_p": 1.1130223885980369e-07,
+          "win_rate": 0.03801652892561983
+        }
+      },
+      "lodo_epistemic_router": {
+        "frac_routed_to_stack": 0.02231404958677686,
+        "heldout_donor_precision_dir": 0.8148148148148148,
+        "heldout_donor_precision_pearson": 0.8148148148148148,
+        "n_routed_to_stack": 27,
+        "routed_by_cell_type": {
+          "Myeloid cells": 23,
+          "NK cells": 4
+        },
+        "routed_by_drug_class": {
+          "CDK2/7/9 inhibitor": 1,
+          "FAK/ALK kinase inhibitor": 3,
+          "Glucocorticoid": 2,
+          "HDAC inhibitor": 13,
+          "IMiD / CRBN E3 ligase modulator": 3,
+          "Microtubule depolymerizer": 3,
+          "NSAID / COX inhibitor": 1,
+          "Vitamin D3 receptor agonist": 1
+        },
+        "routed_dir_match": 0.46424944817673297,
+        "routed_drugs": [
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Belinostat"
+          },
+          {
+            "drug_class": "FAK/ALK kinase inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "CEP-37440"
+          },
+          {
+            "drug_class": "Microtubule depolymerizer",
+            "n_routed_donors": 3,
+            "perturbation": "Colchicine"
+          },
+          {
+            "drug_class": "IMiD / CRBN E3 ligase modulator",
+            "n_routed_donors": 3,
+            "perturbation": "Pomalidomide"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Resminostat"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Scriptaid"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 3,
+            "perturbation": "Vorinostat"
+          },
+          {
+            "drug_class": "CDK2/7/9 inhibitor",
+            "n_routed_donors": 1,
+            "perturbation": "BMS-387032"
+          },
+          {
+            "drug_class": "Glucocorticoid",
+            "n_routed_donors": 1,
+            "perturbation": "Mometasone Furoate"
+          },
+          {
+            "drug_class": "NSAID / COX inhibitor",
+            "n_routed_donors": 1,
+            "perturbation": "Phenylbutazone"
+          },
+          {
+            "drug_class": "Glucocorticoid",
+            "n_routed_donors": 1,
+            "perturbation": "Prednisolone"
+          },
+          {
+            "drug_class": "HDAC inhibitor",
+            "n_routed_donors": 1,
+            "perturbation": "Ricolinostat"
+          },
+          {
+            "drug_class": "Vitamin D3 receptor agonist",
+            "n_routed_donors": 1,
+            "perturbation": "Tacalcitol"
+          }
+        ],
+        "routed_pearson": 0.5686379569158585,
+        "routed_precision_at_50": 0.023801652892561986,
+        "routed_roc_auc": 0.6182196383959309,
+        "rule": "unanimous_2donor_sign_consensus_and_eb_k1_celltype_prior_gt_0",
+        "stack_compute_savings_frac": 0.9776859504132231,
+        "wilcoxon_dir_vs_tabicl": {
+          "ci95_high": 0.002054630889949272,
+          "ci95_low": 0.0005874567583886491,
+          "mean_base": 0.46297324013738744,
+          "mean_delta": 0.0012762080393455605,
+          "mean_new": 0.46424944817673297,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.7777777777777778,
+          "wilcoxon_p": 0.0002174675464630127,
+          "win_rate": 0.01818181818181818
+        },
+        "wilcoxon_pearson_vs_stack": {
+          "ci95_high": 0.09657255331847155,
+          "ci95_low": 0.08506423050526221,
+          "mean_base": 0.47791585845501516,
+          "mean_delta": 0.09072209846084345,
+          "mean_new": 0.5686379569158585,
+          "median_delta": 0.08111168826144027,
+          "n": 1210,
+          "rank_biserial": 0.8488582623198008,
+          "wilcoxon_p": 4.108692052817807e-141,
+          "win_rate": 0.8446280991735537
+        },
+        "wilcoxon_pearson_vs_tabicl": {
+          "ci95_high": 0.0033807449470059942,
+          "ci95_low": 0.0010012920540453346,
+          "mean_base": 0.5665335230032604,
+          "mean_delta": 0.002104433912598131,
+          "mean_new": 0.5686379569158585,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.7883597883597884,
+          "wilcoxon_p": 0.0001253187656402588,
+          "win_rate": 0.01818181818181818
+        },
+        "wilcoxon_precision_at_50_vs_tabicl": {
+          "ci95_high": 0.0012896694214876011,
+          "ci95_low": 0.00023140495867768592,
+          "mean_base": 0.023074380165289256,
+          "mean_delta": 0.0007272727272727272,
+          "mean_new": 0.023801652892561986,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.6363636363636364,
+          "wilcoxon_p": 0.010440670907627361,
+          "win_rate": 0.012396694214876033
+        },
+        "wilcoxon_roc_auc_vs_tabicl": {
+          "ci95_high": 0.00281924596446988,
+          "ci95_low": 0.0012341844578994045,
+          "mean_base": 0.616243791120246,
+          "mean_delta": 0.0019758472756848783,
+          "mean_new": 0.6182196383959309,
+          "median_delta": 0.0,
+          "n": 1210,
+          "rank_biserial": 0.9947089947089947,
+          "wilcoxon_p": 2.9802322387695312e-08,
+          "win_rate": 0.021487603305785124
+        }
+      },
+      "n_consistent_stack_dominant_drug_celltypes": 10,
+      "n_paired_cases": 1210,
+      "oracle_route_dir_match": 0.511966926984587,
+      "oracle_route_pearson": 0.5762513874953789,
+      "stack_mean_dir_match": 0.48451015717895407,
+      "stack_mean_pearson": 0.47791585845501516,
+      "stack_mean_precision_at_50": 0.11668783211540318,
+      "stack_mean_roc_auc": 0.6531039917335126,
+      "stack_model": "STACK-HVG2k",
+      "tabicl_mean_dir_match": 0.46297324013738744,
+      "tabicl_mean_pearson": 0.5665335230032604,
+      "tabicl_mean_precision_at_50": 0.023074380165289256,
+      "tabicl_mean_roc_auc": 0.616243791120246,
+      "tfm_model": "TabICL-HVG2k-pca100",
+      "top_consistent_stack_dominant": [
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.20392827352096474,
+          "mean_stack_pearson": 0.407552853443289,
+          "mean_tabicl_pearson": 0.20362457992232427,
+          "n_donors": 3,
+          "perturbation": "Belinostat"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "IMiD / CRBN E3 ligase modulator",
+          "mean_delta": 0.17731284752884424,
+          "mean_stack_pearson": 0.3069154932983442,
+          "mean_tabicl_pearson": 0.1296026457695,
+          "n_donors": 3,
+          "perturbation": "Pomalidomide"
+        },
+        {
+          "cell_type": "NK cells",
+          "drug_class": "CDK1/2 inhibitor",
+          "mean_delta": 0.16577492090750284,
+          "mean_stack_pearson": -0.009714931779310798,
+          "mean_tabicl_pearson": -0.17548985268681364,
+          "n_donors": 2,
+          "perturbation": "CGP 60474"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "Microtubule depolymerizer",
+          "mean_delta": 0.15073168036892512,
+          "mean_stack_pearson": 0.44429201690783177,
+          "mean_tabicl_pearson": 0.29356033653890673,
+          "n_donors": 3,
+          "perturbation": "Colchicine"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.14662307714852266,
+          "mean_stack_pearson": 0.29231966236078305,
+          "mean_tabicl_pearson": 0.1456965852122604,
+          "n_donors": 3,
+          "perturbation": "Vorinostat"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.10636498491143298,
+          "mean_stack_pearson": 0.31863792440097544,
+          "mean_tabicl_pearson": 0.21227293948954248,
+          "n_donors": 3,
+          "perturbation": "Scriptaid"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "HDAC inhibitor",
+          "mean_delta": 0.10511886937657755,
+          "mean_stack_pearson": 0.40944989035664864,
+          "mean_tabicl_pearson": 0.30433102098007114,
+          "n_donors": 3,
+          "perturbation": "Resminostat"
+        },
+        {
+          "cell_type": "B cells",
+          "drug_class": "CDK2/7/9 inhibitor",
+          "mean_delta": 0.09033105673805772,
+          "mean_stack_pearson": 0.31610368814130807,
+          "mean_tabicl_pearson": 0.22577263140325038,
+          "n_donors": 2,
+          "perturbation": "BMS-387032"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "FAK/ALK kinase inhibitor",
+          "mean_delta": 0.072632815294194,
+          "mean_stack_pearson": 0.3325184014035601,
+          "mean_tabicl_pearson": 0.25988558610936613,
+          "n_donors": 3,
+          "perturbation": "CEP-37440"
+        },
+        {
+          "cell_type": "Myeloid cells",
+          "drug_class": "Vitamin D3 receptor agonist",
+          "mean_delta": 0.02838271059295902,
+          "mean_stack_pearson": 0.3673498976276092,
+          "mean_tabicl_pearson": 0.3389671870346502,
+          "n_donors": 3,
+          "perturbation": "Tacalcitol"
+        }
+      ]
+    },
+    "supportset_fps25_audit": [
+      {
+        "backend": "TABICL",
+        "dataset": "nadig_hepg2",
+        "delta_cosine": -0.015693330764770475,
+        "fps_25_cosine": 0.39329559803009034,
+        "fps_25_relmse": 0.472384124884622,
+        "random_25_cosine": 0.4089889287948608,
+        "random_25_relmse": 0.5202096985204172
+      },
+      {
+        "backend": "TABICL",
+        "dataset": "nadig_jurkat",
+        "delta_cosine": 0.04246199131011963,
+        "fps_25_cosine": 0.44455695152282715,
+        "fps_25_relmse": 0.5241608598763501,
+        "random_25_cosine": 0.4020949602127075,
+        "random_25_relmse": 0.5772085367376479
+      },
+      {
+        "backend": "TABICL",
+        "dataset": "replogle_rpe1_essential_unfiltered",
+        "delta_cosine": 0.12707137465476992,
+        "fps_25_cosine": 0.6304211258888245,
+        "fps_25_relmse": 0.41447740207839673,
+        "random_25_cosine": 0.5033497512340546,
+        "random_25_relmse": 0.48299154037577174
+      },
+      {
+        "backend": "TABPFN",
+        "dataset": "nadig_hepg2",
+        "delta_cosine": -0.00377732515335083,
+        "fps_25_cosine": 0.4037719666957855,
+        "fps_25_relmse": 0.48603941163930775,
+        "random_25_cosine": 0.40754929184913635,
+        "random_25_relmse": 0.5324187549208373
+      },
+      {
+        "backend": "TABPFN",
+        "dataset": "nadig_jurkat",
+        "delta_cosine": 0.05115081667900084,
+        "fps_25_cosine": 0.4389857530593872,
+        "fps_25_relmse": 0.5479275724528856,
+        "random_25_cosine": 0.38783493638038635,
+        "random_25_relmse": 0.5885760751817813
+      },
+      {
+        "backend": "TABPFN",
+        "dataset": "replogle_rpe1_essential_unfiltered",
+        "delta_cosine": 0.19493336677551265,
+        "fps_25_cosine": 0.6108482241630554,
+        "fps_25_relmse": 0.4361412350335502,
+        "random_25_cosine": 0.41591485738754275,
+        "random_25_relmse": 0.5209323114124638
+      }
+    ],
+    "zscape_summary": {
+      "Bootstrap": {
+        "n_conditions": 86,
+        "r2": 0.35048725804034747,
+        "spearman": 0.6289541052679289
+      },
+      "CatBoost": {
+        "n_conditions": 86,
+        "r2": 0.6592134909625136,
+        "spearman": 0.7833293211633354
+      },
+      "CatBoost (no mv)": {
+        "n_conditions": 86,
+        "r2": 0.7173836072483641,
+        "spearman": 0.7918165217903399
+      },
+      "Mean Baseline": {
+        "n_conditions": 86,
+        "r2": 0.35541811177565946,
+        "spearman": 0.6302128410670509
+      },
+      "Prophet": {
+        "n_conditions": 86,
+        "r2": 0.6421721403907107,
+        "spearman": 0.5523818149510983
+      },
+      "TabICL": {
+        "n_conditions": 86,
+        "r2": 0.6010739373604476,
+        "spearman": 0.7620010455208158
+      },
+      "TabICL (no mv)": {
+        "n_conditions": 86,
+        "r2": 0.42081052642967404,
+        "spearman": 0.7430826769695416
+      },
+      "TabPFN": {
+        "n_conditions": 86,
+        "r2": 0.7019271245268071,
+        "spearman": 0.8254638373027194
+      },
+      "TabPFN (no mv)": {
+        "n_conditions": 86,
+        "r2": 0.636924044527756,
+        "spearman": 0.7759974863154435
+      }
+    }
+  },
+  "receipt": {
+    "artifact_type": "cellseam_palla_audit",
+    "key_id": "cellseam-ed25519-v1",
+    "leaf_count": 6,
+    "merkle_root_hex": "3be766cd97ba3e4ee4d563c771da5e9ad7b41040858c53629a739db1173b432d",
+    "payload_sha256": "0d56000d487ed4236fe6159f2254432b5cc66930e8977311ef5d53e7b9a1b063",
+    "pqc_reserved_alg": "ML-DSA-65",
+    "pqc_sig": null,
+    "public_key_hex": "56ecb73cf39be52978228d7ef4182d20758934c069dc97b3c5bf9ed1f48b9756",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "cellseam.receipt.v1",
+    "scope_and_non_leakage": {
+      "proves_byte_commitment_only": true,
+      "proves_no_data_exfiltration": false,
+      "zero_test_leakage_protocol": true
+    },
+    "signature_hex": "70d90fe2e7e3bbc21ced5111ad3318c376994a32fd1467ac1c7230f877574dc4a0fedf594b2e7d1a3dbcd3a7c12413c95edf405caee94419730af6b34c1a7004",
+    "timestamp_utc": "2026-12-25T21:50:31Z"
+  }
+}

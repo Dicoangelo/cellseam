@@ -1,0 +1,154 @@
+{
+  "payload": {
+    "all_verified": true,
+    "lean4_build_passed": true,
+    "lean4_log_tail": [
+      "Build completed successfully."
+    ],
+    "lean4_modules": [
+      "Prelude",
+      "NullspaceSeam",
+      "ObliqueNMFParadox",
+      "SimplexAndRouting"
+    ],
+    "lean4_theorems": 22,
+    "z3_suite": {
+      "all_verified": true,
+      "checks": [
+        {
+          "description": "EER+PFR=1, control-only MSE floor >= ||delta_perp||^2, and calibrated gamma in (0,2) strictly beats floor.",
+          "name": "nullspace_floor_and_residual_improvement",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "e_par": "0",
+            "e_perp": "1",
+            "err_par": "0",
+            "gamma": "1"
+          }
+        },
+        {
+          "description": "When c > 0 and c != a (uncalibrated NMF scale error), alpha*=c/a strictly cuts MSE and beats zero baseline.",
+          "name": "pythagorean_nmf_calibration_strict_gain",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "a": "2",
+            "b": "1",
+            "c": "1"
+          }
+        },
+        {
+          "description": "For shift s >= 2 and shrinkage beta <= 0.8, _shift_nonneg injects >= 0.16 squared bias at zero true effect.",
+          "name": "shift_nonneg_quadratic_bias_lower_bound",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "beta": "4/5",
+            "s_shift": "2"
+          }
+        },
+        {
+          "description": "Non-orthogonal NMF basis overlap g12 > 0.5 strictly inflates reconstruction MSE for aligned component errors.",
+          "name": "oblique_gram_cross_term_inflation",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "e1": "1/4",
+            "e2": "1/4",
+            "g12": "3/4"
+          }
+        },
+        {
+          "description": "Positive normalized compositional map guarantees strict positivity and exact mass conservation sum(p)=1.",
+          "name": "compositional_simplex_conservation",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "w_1": "1",
+            "w_2": "1",
+            "w_3": "1"
+          }
+        },
+        {
+          "description": "In low-SNR CRISPR screens (CD4+), optimal linear shrinkage strictly beats both unshrunk and zero baselines.",
+          "name": "low_snr_shrinkage_dominance",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "noise_sq": "1",
+            "sig_sq": "1"
+          }
+        },
+        {
+          "description": "Calibrated dispersion eta*=c_cov/v_src strictly beats mean-only (eta=0) when c_cov!=0, while nonzero eta strictly inflates pure dropout error.",
+          "name": "nullspace_mean_dispersion_decoupling",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "c_cov": "-1",
+            "eta": "1",
+            "v_src": "1",
+            "v_true": "0"
+          }
+        },
+        {
+          "description": "Sherman-Morrison rank-1 update strictly reduces leverage of correlated candidates (c_uv!=0), and spanning orthogonal directions strictly beats concentrating leverage.",
+          "name": "dopt_sherman_morrison_diminishing_returns",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "c_uv": "-1",
+            "q1": "1",
+            "q2": "1",
+            "q_u": "0",
+            "q_v": "0"
+          }
+        },
+        {
+          "description": "In Arc Stack inference.py:699, n_masked < n_total * mask_rate forces unmask_rate < 0, crashing np.quantile.",
+          "name": "stack_seam_05_unmask_rate_negative",
+          "phase1_sat": "sat",
+          "phase2_unsat": "unsat",
+          "verified": true,
+          "witness": {
+            "mask_rate": "1/2",
+            "n_masked": "1",
+            "n_total": "3"
+          }
+        }
+      ],
+      "passed_checks": 9,
+      "total_checks": 9,
+      "z3_version": "5.5.0"
+    }
+  },
+  "receipt": {
+    "artifact_type": "cellseam_formal_verification",
+    "key_id": "cellseam-ed25519-v1",
+    "leaf_count": 6,
+    "merkle_root_hex": "b8acb9c2541863ebbb44ea5b7b7ed3b15a806ca788378b1c29c8fd2b586bf2a0",
+    "payload_sha256": "e359ee1496a7c922491537170f54d196dfbf09ea472de56fc59c3657ebd69a3f",
+    "pqc_reserved_alg": "ML-DSA-65",
+    "pqc_sig": null,
+    "public_key_hex": "56ecb73cf39be52978228d7ef4182d20758934c069dc97b3c5bf9ed1f48b9756",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "cellseam.receipt.v1",
+    "scope_and_non_leakage": {
+      "proves_byte_commitment_only": true,
+      "proves_no_data_exfiltration": false,
+      "zero_test_leakage_protocol": true
+    },
+    "signature_hex": "f36dd9a7a7cad5261814aaaaa26e45cffb97c577a5cdbcf0dfa7a3a1b8e3d8e7d95ec48f9e5ff5464517a64efb38ee2efd7f6c13779c81a67cf999a317e93808",
+    "timestamp_utc": "2026-12-25T21:53:15Z"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "payload": {
+    "files_audited": [
+      "src/stack/models/core/inference.py",
+      "src/stack/models/core/losses.py"
+    ],
+    "findings": [
+      {
+        "file": "src/stack/models/core/inference.py",
+        "id": "STACK-SEAM-01",
+        "impact": "Callers requesting masked-gene reconstruction via mask_rate get unmasked forward pass.",
+        "line": 159,
+        "severity": "MEDIUM",
+        "title": "Hardcoded n_genes_to_mask = 0 ignores mask_rate argument in get_prediction"
+      },
+      {
+        "file": "src/stack/models/core/inference.py",
+        "id": "STACK-SEAM-02",
+        "impact": "Forces generated perturbed cells to keep untreated query library sizes, distorting cytotoxic/transcriptional-shutdown drugs (e.g. CDK9/HDAC inhibitors) unless library shift is modeled.",
+        "line": 166,
+        "severity": "HIGH",
+        "title": "Query Library-Size Conservation Lock on Perturbed Generation"
+      },
+      {
+        "file": "src/stack/models/core/inference.py",
+        "id": "STACK-SEAM-03",
+        "impact": "Copies median dispersion theta from prompt cells onto all query cells and samples raw NB noise, inflating single-cell variance mismatch across divergent lineages.",
+        "line": 230,
+        "severity": "MEDIUM",
+        "title": "Prompt-Median NB Dispersion Overwrite & Raw Stochastic Count Sampling"
+      },
+      {
+        "file": "src/stack/models/core/inference.py",
+        "id": "STACK-SEAM-04",
+        "impact": "Context window (256 cells) is filled via blind uniform permutation, causing high context-size sensitivity (Palla Fig. 5) when rare cell types or redundant controls crowd out informative states. Fixable with CellSeam MP-DOpt curation.",
+        "line": 613,
+        "severity": "HIGH",
+        "title": "Uniform Random Prompt Cell Sampling Without Spectral/D-Optimal Curation"
+      },
+      {
+        "file": "src/stack/models/core/inference.py",
+        "id": "STACK-SEAM-05",
+        "impact": "Line 699 can yield negative unmask_rate if masked fraction drops below mask_rate (causing np.quantile crash), while line 703 re-masks already-unmasked cells whenever classifier logit > 0 with no oscillation/livelock guard (BoundaryCore CompactionLivelockGuard analogue).",
+        "line": 699,
+        "severity": "HIGH",
+        "title": "Unbounded Unmasking Quantile & Re-Masking Livelock Seam"
+      },
+      {
+        "file": "src/stack/models/core/losses.py",
+        "id": "STACK-SEAM-06",
+        "impact": "Pretraining regularizes 32-128 random cells via SW distance (lambda=0.01) for linear identifiability, but inference emits no Roy-Vetterli eRank or Range-Nullspace EER/PFR certificate.",
+        "line": 65,
+        "severity": "INFO",
+        "title": "Subsampled Sliced-Wasserstein Gaussian Prior Without Online eRank Certificate"
+      }
+    ],
+    "n_findings": 6,
+    "repo": "ArcInstitute/stack"
+  },
+  "receipt": {
+    "artifact_type": "cellseam_stack_code_audit",
+    "key_id": "cellseam-ed25519-v1",
+    "leaf_count": 4,
+    "merkle_root_hex": "6d46311828f6e5c3153a9a80f4e953fee703cbb2990cfd08100f2411f3904b78",
+    "payload_sha256": "5e53b19b699b146f09943425ee07df0dcd30dd84c770d74441457555853a7465",
+    "pqc_reserved_alg": "ML-DSA-65",
+    "pqc_sig": null,
+    "public_key_hex": "56ecb73cf39be52978228d7ef4182d20758934c069dc97b3c5bf9ed1f48b9756",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "cellseam.receipt.v1",
+    "scope_and_non_leakage": {
+      "proves_byte_commitment_only": true,
+      "proves_no_data_exfiltration": false,
+      "zero_test_leakage_protocol": true
+    },
+    "signature_hex": "8b4e09fe335bfedc3a0d790f82c5fb41d82efa870e99793f4b95e42f13ed6d50d7df42f2c895f94f9b58b6ee0734a3188be974ce613e080274586b116f8f3702",
+    "timestamp_utc": "2026-12-25T21:51:31Z"
+  }
+}
