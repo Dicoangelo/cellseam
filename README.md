@@ -1,6 +1,11 @@
 # CellSeam
 
+[![CI](https://github.com/Dicoangelo/cellseam/actions/workflows/ci.yml/badge.svg)](https://github.com/Dicoangelo/cellseam/actions/workflows/ci.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dicoangelo/cellseam/blob/main/notebooks/cellseam_stack_large_colab.ipynb)
+[![Lean 4.12](https://img.shields.io/badge/Lean%204.12-22%20Theorems%20%7C%200%20Sorry-4c1)](lean/CellSeam/)
+[![Z3 QF_NRA](https://img.shields.io/badge/Z3%20QF__NRA-9%2F9%20Proofs-blue)](cellseam/formal_z3.py)
+[![Receipts](https://img.shields.io/badge/Ed25519%20%2B%20Merkle-8%2F8%20VALID-brightgreen)](results/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Proof-Carrying Epistemic and Geometric Compiler for Virtual Cell Foundation Models (Arc Stack) and Tabular Foundation Models (Palla et al.)**
 
@@ -71,24 +76,36 @@ On pooled `n = 133` biopsy-level Wilcoxon tests, `CellSeam CLR-Simplex` rejects 
 
 ---
 
+## Publication Figures (Generated Strictly From Sealed Receipts)
+
+Every panel below is compiled directly from fail-closed verified receipts in `results/*_sealed.json` via `python paper/generate_figures.py` with zero hardcoded numbers:
+
+| Scale 1: Nullspace-OT & LODO Router | Scale 2A: Solving Palla Appendix G.2 NMF Paradox |
+| :---: | :---: |
+| ![Scale 1 Nullspace-OT and OpenProblems LODO Router](paper/figures/fig1_scale1_nullspace_router.png) | ![Scale 2A NMF Paradox Solved across 4 Arc PIE Cell Lines](paper/figures/fig2_scale2a_nmf_paradox.png) |
+| **Scale 2B: MP-DOpt Support Curation** | **Scales 3 & 4: Low-SNR Shrinkage & Compositional Simplex** |
+| ![Scale 2B MP-DOpt Support Curation](paper/figures/fig3_scale2b_mp_dopt_curation.png) | ![Scales 3 and 4 Low-SNR Shrinkage and Smillie UC Simplex](paper/figures/fig4_scale3_4_lowsnr_simplex.png) |
+
+---
+
 ## Quickstart
 
 ```bash
 # 1. Verify all 22 Lean 4.12 theorems + 9 Z3 QF_NRA proofs
-.venv/bin/cellseam verify-formal
+cellseam verify-formal
 
-# 2. Verify all 7 cryptographically sealed Ed25519 + RFC 6962 Merkle receipts offline
-.venv/bin/cellseam verify-receipts results/*_sealed.json
+# 2. Verify all 8 cryptographically sealed Ed25519 + RFC 6962 Merkle receipts offline
+cellseam verify-receipts results/*_sealed.json
 
 # 3. Run full test suite (15 tests incl. adversarial zero-leakage + Lean #print axioms) & lint
-.venv/bin/pytest -v tests/
-.venv/bin/ruff check cellseam/ tests/ paper/
+pytest -v tests/
+ruff check cellseam/ tests/ paper/
 
 # 4. Regenerate all 4 publication figures strictly from sealed JSON receipts
-.venv/bin/python paper/generate_figures.py
+python paper/generate_figures.py
 ```
 
-For full end-to-end reproduction commands (including the 1-click A100 Colab notebook [`notebooks/cellseam_stack_large_colab.ipynb`](notebooks/cellseam_stack_large_colab.ipynb) for live 629M `Arc Stack-Large` + `MP-DOpt` prompt curation), see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+For full end-to-end reproduction commands (including the 1-click free Google Colab T4 notebook [`notebooks/cellseam_stack_large_colab.ipynb`](notebooks/cellseam_stack_large_colab.ipynb) running live 629M `Arc Stack-Large-Aligned` + `MP-DOpt` prompt curation), see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Repository Map
 
@@ -100,11 +117,23 @@ For full end-to-end reproduction commands (including the 1-click A100 Colab note
 - `cellseam/simplex_transport.py` : Scale 4 Aitchison `CLR-Simplex` compositional conservation engine
 - `cellseam/auditor.py` : Palla 21-CSV audit, zero-leakage LODO Epistemic Router, and `ArcInstitute/stack` static seam auditor
 - `cellseam/receipts.py` : Pure-stdlib RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle sealing and offline fail-closed verification
+- `results/` : 8 cryptographically sealed benchmark, formal proof, static audit, and NVIDIA T4 GPU receipts (`results/*_sealed.json`)
 - `paper/generate_figures.py` & `paper/figures/` : Receipt-driven figure compiler generating `fig1..fig4.{pdf,png}`
-- `notebooks/cellseam_stack_large_colab.ipynb` : 1-click A100 GPU Colab notebook for live `Stack-Large` + `CellSeam-RN-OT` + Ed25519 sealing
-- `docs/NEURIPS_PROCEEDINGS_PLAN.md` & `docs/YASH_OUTREACH_BRIEF.md` : NeurIPS 2027 Main-Track blueprint and collaboration brief
+- `notebooks/cellseam_stack_large_colab.ipynb` : 1-click free T4 / L4 / A100 Colab notebook for live 629M `Stack-Large-Aligned` + `CellSeam-RN-OT` + Ed25519 sealing
 
 ## Scope & Honest Limitations
 
-- All local 4-scale benchmarks ran on Apple M1 Pro CPU (including live `TabICL v2` `tabicl-regressor-v2-20260212.ckpt` on all 4 scales) with zero test leakage; live 629M `Arc Stack-Large` GPU generation and GPU `TabPFN 2.6` are packaged in `notebooks/cellseam_stack_large_colab.ipynb` for a single-A100 sprint.
+- All 7 local benchmark, audit, and formal receipts ran on Apple M1 Pro CPU (including live `TabICL v2` `tabicl-regressor-v2-20260212.ckpt` on all 4 scales) with zero test leakage; receipt #8 (`results/stack_large_gpu_sealed.json`) ran live 629M `arcinstitute/Stack-Large-Aligned` (`bc_large_aligned.ckpt`) plus `CellSeam-RN-OT` on a free Google Colab NVIDIA Tesla T4 (15.64 GB VRAM) in under 40s per Stack arm. Full multi-cell-type A100 `Stack-Large-Aligned` + GPU `TabPFN 2.6` sweeps use the same notebook with auto-detected GPU scaling.
 - Ed25519 + RFC 6962 Merkle receipts prove tamper-evident byte commitment to exact serialized results; zero test leakage is independently enforced by code structure and adversarial invariance tests in [`tests/test_cellseam.py`](tests/test_cellseam.py).
+
+## Citation
+
+```bibtex
+@software{angelo2026cellseam,
+  author  = {Angelo, Dico},
+  title   = {CellSeam: Proof-Carrying Epistemic and Geometric Compiler for Virtual Cell and Tabular Foundation Models},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/Dicoangelo/cellseam}
+}
+```

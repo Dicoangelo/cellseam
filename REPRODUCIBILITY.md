@@ -6,7 +6,7 @@ This document provides exact, deterministic instructions to reproduce every Lean
 
 ## 1. Environment & Toolchain
 
-- **Local Verification Hardware:** Apple M1 Pro (macOS, CPU-only; `$0` cloud spend for all 7 local sealed receipts)
+- **Local Verification Hardware:** Apple M1 Pro (macOS, CPU-only; `$0` cloud spend for all 7 local sealed receipts) + Free Google Colab NVIDIA Tesla T4 (`15.64 GB` VRAM; `$0` spend for live 629M `Stack-Large-Aligned` GPU receipt #8)
 - **Python Environment:** Python `3.12.12` (`.venv/`), installed editable via `pip install -e ".[dev]"`
 - **Key Library Versions:** `tabicl==2.2.1` (checkpoint `tabicl-regressor-v2-20260212.ckpt` on `device="cpu"`), `z3-solver` (`Z3 5.5.0`), `POT`, `catboost`, `scikit-learn`, `anndata`, `scipy`, `matplotlib`, `pytest`, `ruff`
 - **Formal Proof Toolchain:** Lean `4.12.0` (`Lake 5.0.0`) + `Mathlib v4.12.0` pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`
@@ -38,7 +38,7 @@ CellSeam enforces zero test leakage by construction and verifies it with adversa
 
 ## 4. Exact Reproduction Commands
 
-Run all commands from the repository root (`/Users/dicoangelo/.gemini/antigravity/scratch/cellseam`):
+Run all commands from the repository root (`<repo-root>`):
 
 ```bash
 # Step 1: Tier-A Lean 4.12 build + Tier-B Z3 5.5.0 formal suite + seal
@@ -78,7 +78,7 @@ Run all commands from the repository root (`/Users/dicoangelo/.gemini/antigravit
 # Step 8: Generate all 4 publication figures strictly from sealed JSON receipts
 .venv/bin/python paper/generate_figures.py
 
-# Step 9: Offline cryptographic verification of all 7 sealed receipts (100% VALID)
+# Step 9: Offline cryptographic verification of all 8 sealed receipts (100% VALID)
 .venv/bin/cellseam verify-receipts results/*_sealed.json
 ```
 
@@ -86,7 +86,7 @@ Run all commands from the repository root (`/Users/dicoangelo/.gemini/antigravit
 
 ## 5. Cryptographic Receipt Registry (RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle)
 
-All 7 receipts share public key `56ecb73cf39be52978228d7ef4182d20758934c069dc97b3c5bf9ed1f48b9756` (`key_id: cellseam-ed25519-v1`) and verify offline with zero external crypto dependencies:
+All 8 receipts share public key `56ecb73cf39be52978228d7ef4182d20758934c069dc97b3c5bf9ed1f48b9756` (`key_id: cellseam-ed25519-v1`) and verify offline with zero external crypto dependencies:
 
 | Sealed File | Artifact Type | Leaves | Payload SHA-256 (prefix) | RFC 6962 Merkle Root (prefix) | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -97,11 +97,12 @@ All 7 receipts share public key `56ecb73cf39be52978228d7ef4182d20758934c069dc97b
 | `results/perturbseq_4celllines_rc_sealed.json` | `cellseam_perturbseq_benchmark` | 12 | `841b2fb3c3269ee7` | `8c62e207a7a6381a` | `VALID` |
 | `results/perturbseq_4celllines_tabicl_sealed.json` | `cellseam_perturbseq_benchmark` | 12 | `75a6967ee27a247d` | `2459ec9ada5cdc09` | `VALID` |
 | `results/simplex_benchmark_sealed.json` | `cellseam_simplex_benchmark` | 8 | `3e0e6628f0b21bbc` | `8a636afa9d5c9cc7` | `VALID` |
+| `results/stack_large_gpu_sealed.json` | `cellseam_stack_large_gpu_benchmark` | 7 | `fef9f884adb12824` | `b2c8adf98f49ee1e` | `VALID` |
 
 *Receipt Scope Note:* Each receipt proves tamper-evident byte commitment to the exact logged payload (`proves_byte_commitment_only: true`). Zero test leakage is enforced by code inspection and automated adversarial tests rather than by signature alone.
 
 ---
 
-## 6. Live 629M `Arc Stack-Large` A100 GPU Reproduction
+## 6. Live 629M `Arc Stack-Large-Aligned` GPU Reproduction (Free Colab T4 / L4 / A100)
 
-To run live 629M `ArcInstitute/Stack-Large` (`bc_large.ckpt`) with uniform random 256-cell prompting vs `CellSeam MP-DOpt` prompt curation alongside `CellSeam-RN-OT` on Kang 2018 PBMC, open [`notebooks/cellseam_stack_large_colab.ipynb`](notebooks/cellseam_stack_large_colab.ipynb) in Google Colab on an A100 (40 GB / 80 GB) or L40S runtime. The final cells seal a receipt (`stack_large_gpu_sealed.json`) verifiable locally via `cellseam verify-receipts`.
+To reproduce live 629M `arcinstitute/Stack-Large-Aligned` (`bc_large_aligned.ckpt`, pure PyTorch attention, 2.61 GB) with uniform random 256-cell prompting vs `CellSeam MP-DOpt` prompt curation alongside `CellSeam-RN-OT` on Kang 2018 PBMC, open [`notebooks/cellseam_stack_large_colab.ipynb`](notebooks/cellseam_stack_large_colab.ipynb) in Google Colab on a **free T4 GPU (15.64 GB VRAM)**, L4, or A100 runtime. On a free T4, the notebook auto-selects `batch_size=2`, `num_steps=3`, and `512` query cells (completing live `Stack-Large-Aligned` generation in `26.9s`-`38.9s` per arm), seals `stack_large_gpu_sealed.json`, and replicates the Apple M1 Pro `TabICL v2` `CellSeam-RN-OT` 5-cell-type aggregate to 4 decimal places (`Pearson=0.8170`, `R2=0.6501`, `EDist-truth=2.65`, `eRank=1.005`).

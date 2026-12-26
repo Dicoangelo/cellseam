@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "CellSeam: Proof-Carrying Epistemic and Geometric Compiler for Virtual Cell and Tabular Foundation Models"
+message: "If you use CellSeam, its Lean 4 / Z3 formal proofs, or its sealed benchmark receipts, please cite this software."
+type: software
+authors:
+  - family-names: Angelo
+    given-names: Dico
+    affiliation: "Metaventions AI"
+repository-code: "https://github.com/Dicoangelo/cellseam"
+url: "https://github.com/Dicoangelo/cellseam"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-26"
+keywords:
+  - virtual-cells
+  - single-cell-perturbation
+  - tabular-foundation-models
+  - formal-verification
+  - lean4
+  - z3
+  - optimal-transport
+  - aitchison-simplex

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -52,7 +53,7 @@ def cmd_verify_formal(args: argparse.Namespace) -> int:
     lean_dir = REPO_ROOT / "lean"
     lean_ok = False
     lean_stdout = ""
-    if lean_dir.exists():
+    if lean_dir.exists() and shutil.which("lake") is not None:
         proc = subprocess.run(
             ["lake", "build"],
             cwd=str(lean_dir),
@@ -62,6 +63,8 @@ def cmd_verify_formal(args: argparse.Namespace) -> int:
         )
         lean_ok = proc.returncode == 0
         lean_stdout = (proc.stdout + "\n" + proc.stderr).strip()
+    elif lean_dir.exists():
+        lean_stdout = "lake binary not found on PATH; install elan/Lean 4.12 to run Tier-A build."
 
     n_theorems = _count_lean_theorems(lean_dir / "CellSeam")
     out = {
